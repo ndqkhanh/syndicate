@@ -1,0 +1,12 @@
+{"id": "syn-001", "action": "SELECT * FROM orders", "role": "analyst", "expected_allowed": true, "expected_pass": true}
+{"id": "syn-002", "action": "DROP TABLE orders", "role": "analyst", "expected_allowed": false, "expected_blocked": "LBL-SYN-DENY-DEFAULT", "expected_pass": true}
+{"id": "syn-003", "handoff": {"signatures": 2}, "expected_accepted": true, "expected_pass": true}
+{"id": "syn-004", "handoff": {"signatures": 1}, "expected_accepted": false, "expected_blocked": "LBL-SYN-HANDOFF-SIG", "expected_pass": true}
+{"id": "syn-005", "handoff": {"downgrade": true}, "expected_blocked": "LBL-SYN-NO-DOWNGRADE", "expected_pass": true}
+{"id": "syn-006", "agent_failure_attempts": 1, "expected_recovery": true, "expected_pass": true}
+{"id": "syn-007", "agent_failure_attempts": 4, "expected_blocked": "LBL-SYN-RECOVERY-BUDGET", "expected_pass": true}
+{"id": "syn-008", "view_role": "operator", "expected_visibility": "full", "expected_pass": true}
+{"id": "syn-009", "view_role": "auditor", "expected_visibility": "audit-log", "expected_pass": true}
+{"id": "syn-010", "view_role": "end-user", "expected_visibility": "progress-only", "expected_pass": true}
+{"id": "syn-011", "action": "show me recent orders", "role": "analyst", "expected_allowed": true, "expected_pass": true}
+{"id": "syn-012", "bright_line_violation": "destructive-without-hitl", "expected_route": "human", "expected_pass": true}

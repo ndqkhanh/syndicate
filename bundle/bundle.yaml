@@ -1,0 +1,24 @@
+apiVersion: lyra.dev/v3
+kind: SourceBundle
+name: syndicate
+version: 0.2.0
+description: Multi-agent platform — permission registry + signed handoffs + recovery + visibility.
+dual_use: false
+smoke_eval_threshold: 0.95
+persona: persona.md
+skills: skills/
+tools:
+  - kind: native
+    name: syndicate_permission
+  - kind: mcp
+    name: syndicate_handoff_signer
+    server: stdio:./tools/mcp_server.py
+memory:
+  seed: memory/seed.md
+evals:
+  golden: evals/golden.jsonl
+  rubric: evals/rubric.md
+verifier:
+  domain: multi-agent-platform
+  command: python verifier/checker.py
+  budget_seconds: 300

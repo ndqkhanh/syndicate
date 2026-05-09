@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Syndicate — Multi-Agent Platform (MVP)</title>
+<style>:root{--bg:#0b1020;--fg:#e6ecff;--muted:#8aa0c8;--accent:#a8f3c4;--accent-2:#ffd47a;--border:#1a2b26;--card:#111e1a;--badge:#203a32}*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Inter","Helvetica Neue",sans-serif;line-height:1.55}a{color:var(--accent)}a:hover{text-decoration:underline}header{padding:48px 32px 32px;border-bottom:1px solid var(--border);background:linear-gradient(160deg,#0b1020 0%,#122923 80%)}header h1{font-size:2.2rem;margin:0 0 8px}header h2{font-size:1.05rem;font-weight:400;color:var(--muted);margin:0 0 16px}.badges span{background:var(--badge);color:var(--accent-2);padding:4px 10px;border-radius:12px;font-size:.78rem;margin-right:8px;display:inline-block;margin-bottom:6px}nav.tabs{display:flex;gap:4px;flex-wrap:wrap;padding:0 32px;border-bottom:1px solid var(--border);background:#0d1816;position:sticky;top:0;z-index:5}nav.tabs button{background:transparent;border:0;color:var(--muted);padding:14px 18px;cursor:pointer;font-size:.92rem;border-bottom:2px solid transparent}nav.tabs button.active{color:var(--fg);border-bottom-color:var(--accent)}main{max-width:1100px;margin:0 auto;padding:36px 32px 80px}section.pane{display:none}section.pane.active{display:block}h3{margin-top:36px;font-size:1.3rem}h4{margin-top:28px;font-size:1.05rem;color:var(--accent-2)}table{border-collapse:collapse;width:100%;margin:12px 0 24px;font-size:.92rem}th,td{border-bottom:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top}th{color:var(--muted);font-weight:500}code{background:var(--card);padding:2px 6px;border-radius:4px;font-size:.88rem}pre{background:var(--card);border:1px solid var(--border);padding:12px 16px;border-radius:6px;overflow-x:auto;font-size:.85rem}ul{padding-left:20px}li{margin:6px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:14px 0}.card{background:var(--card);border:1px solid var(--border);padding:14px 16px;border-radius:8px}.card h5{margin:0 0 6px;font-size:.98rem;color:var(--accent)}.card p{margin:0;color:var(--muted);font-size:.88rem}.hero-target{background:var(--card);border-left:3px solid var(--accent);padding:14px 18px;border-radius:4px;margin:14px 0;font-size:.95rem}footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--border);padding:24px 32px;margin-top:40px}</style>
+</head><body>
+<header><div class="badges"><span>Multi-agent platform</span><span>MVP implemented · April 2026</span><span>29 tests passing</span></div>
+<h1>Syndicate</h1>
+<h2>Product control plane for multi-agent systems: semantic permissions, typed handoffs, visibility, recovery.</h2>
+<div class="hero-target"><b>Design target:</b> ≥50% reduction in handoff-induced failures; 100% of actions pass semantic permission plane; every agent's current state visible within 1 s.</div></header>
+<nav class="tabs">
+<button class="tab-btn active" data-tab="overview">Overview</button>
+<button class="tab-btn" data-tab="run">Run</button>
+<button class="tab-btn" data-tab="baselines">Baselines</button>
+<button class="tab-btn" data-tab="arch">Architecture</button>
+<button class="tab-btn" data-tab="blocks">Blocks</button>
+<button class="tab-btn" data-tab="refs">References</button>
+</nav>
+<main>
+<section id="overview" class="pane active">
+<h3>What Syndicate is</h3>
+<p>Multi-agent orchestrator built around the four primitives of Adaline Labs' <a href="../../docs/41-product-control-plane.md">product control plane</a>: Permissions, Handoffs, Visibility, Recovery. Handoffs between agents are typed + signed; permissions are semantic (operation × target × condition).</p>
+<div class="grid"><div class="card"><h5>Status</h5><p>29/29 tests pass. In-process orchestration.</p></div><div class="card"><h5>Stack</h5><p>Python; FastAPI; Postgres sidecar.</p></div><div class="card"><h5>Deploy</h5><p>make docker-up.</p></div></div>
+<h4>Files</h4>
+<ul><li><a href="architecture.md">architecture.md</a></li><li><a href="architecture-tradeoff.md">architecture-tradeoff.md</a></li><li><a href="system-design.md">system-design.md</a></li><li><a href="README.md">README.md</a></li><li><a href="blocks/">blocks/</a></li></ul>
+</section>
+<section id="run" class="pane"><h3>Run</h3>
+<pre>make install
+make test
+make run           # http://localhost:8005/docs
+curl -sX POST http://localhost:8005/v1/workflows -H 'content-type: application/json' \
+  -d '{"task":"research + write","steps":[
+       {"id":"s1","agent":"research-agent","operation":"research.survey"},
+       {"id":"s2","agent":"writer-agent","operation":"writing.draft"}]}'</pre>
+</section>
+<section id="baselines" class="pane"><h3>Baselines</h3>
+<table>
+<tr><th>Baseline</th><th>Shape</th><th>Source</th></tr>
+<tr><td>AutoGen</td><td>Flexible group-chat; minimal governance</td><td>Microsoft</td></tr>
+<tr><td>CrewAI</td><td>Role-based teams; limited handoff protocol</td><td>Vendor docs</td></tr>
+<tr><td>LangChain Deep Agents</td><td>Single-deep-agent harness; subagents, VFS</td><td><a href="../../docs/42-langchain-deep-agents.md">docs/42</a></td></tr>
+<tr><td>MetaGPT</td><td>SDLC role-based; opinionated workflows</td><td><a href="../../docs/20-metagpt-role-based-workflows.md">docs/20</a></td></tr>
+</table></section>
+<section id="arch" class="pane"><h3>Architecture</h3>
+<pre>User → [Gateway] → [Orchestrator]
+                         │
+        ┌────────────────┼────────────────┐
+        ▼                ▼                ▼
+ Permission Plane  Handoff Protocol  Agent Registry
+        │                │                │
+        └────────────────┼────────────────┘
+                         ▼
+             Agent Runtime Pool · Visibility · Recovery</pre>
+</section>
+<section id="blocks" class="pane"><h3>Blocks</h3>
+<ol>
+<li><a href="blocks/01-gateway-router.md">01 Gateway &amp; Router</a></li>
+<li><a href="blocks/02-permission-plane.md">02 Permission Plane</a></li>
+<li><a href="blocks/03-handoff-protocol.md">03 Handoff Protocol</a></li>
+<li><a href="blocks/04-visibility-layer.md">04 Visibility Layer</a></li>
+<li><a href="blocks/05-recovery-paths.md">05 Recovery Paths</a></li>
+<li><a href="blocks/06-agent-registry.md">06 Agent Registry</a></li>
+<li><a href="blocks/07-trace-eval.md">07 Trace &amp; Eval</a></li>
+<li><a href="blocks/08-subagent-marketplace.md">08 Subagent Marketplace</a></li>
+<li><a href="blocks/09-human-escalation.md">09 Human Escalation</a></li>
+<li><a href="blocks/10-memory-provenance.md">10 Memory &amp; Provenance</a></li>
+</ol></section>
+<section id="refs" class="pane"><h3>References</h3>
+<ul>
+<li><a href="../../docs/41-product-control-plane.md">docs/41 — Product control plane</a></li>
+<li><a href="../../docs/02-subagent-delegation.md">docs/02 — Subagent delegation</a></li>
+<li><a href="../../docs/42-langchain-deep-agents.md">docs/42 — LangChain Deep Agents</a></li>
+<li><a href="../../docs/20-metagpt-role-based-workflows.md">docs/20 — MetaGPT</a></li>
+<li><a href="../../docs/38-claw-eval.md">docs/38 — Claw-Eval</a></li>
+</ul></section>
+</main>
+<footer>Part of the <a href="..">harness-engineering projects</a> index.</footer>
+<script>document.querySelectorAll('.tab-btn').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.pane').forEach(p=>p.classList.remove('active'));btn.classList.add('active');document.getElementById(btn.dataset.tab).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}));</script>
+</body></html>
